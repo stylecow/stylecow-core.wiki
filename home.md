@@ -37,7 +37,7 @@
 
 * [.toArray()](wiki/The-API#toarray)
 * [.toAst()](wiki/The-API#toast)
-* [.setData() | .getData() | .getAllData()](wiki/The-API#setdata-getdata-getalldata)
+* [.setData() | .getData() | .getAllData()](wiki/The-API#setdata--getdata--getalldata)
 * [.index()](wiki/The-API#index)
 * [.setName()](wiki/The-API#setname)
 * [.setVendor()](wiki/The-API#setvendor)
