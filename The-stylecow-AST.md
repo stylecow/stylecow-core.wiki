@@ -95,6 +95,7 @@ console.log(declaration.toString());
 console.log('Declaration -> ' + declaration);
 // Declaration -> font-family: Arial, Helvetica;
 ```
+## Types of elements
 
 There are several types of objects available. Some of these objects are array-like (use `Array.prototype` and can contain children) and some have a `name` property. In the future, the number of objects can increase for more specify, but for now, the available types are:
 
