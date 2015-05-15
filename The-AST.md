@@ -48,7 +48,7 @@ Some objects created by the stylecow parser use the `Array.prototype` as their b
 ```js
 var stylecow = require('stylecow');
 
-var code = stylecow.Root.create(stylecow.Reader.readFile(input));
+var code = stylecow.parseFile(input);
 
 console.log(code.type);                // Root
 console.log(code[0].type);             // Rule
