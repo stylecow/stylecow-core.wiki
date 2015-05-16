@@ -123,6 +123,7 @@ MediaQueries | Used to store a media query list. | yes | no
 MediaQuery | Used to store each individual media query. | yes | no
 Number | Stores a number. | no | Returns the number.
 Operator | Stores a math operator, for example `+`, `/`, etc. | no | Returns its name.
+PlaceholderSelector | Stores a placeholder selector, for example `%my-style` | no | Returns its name
 PseudoClass | Stores a pseudoclass selector, for example `:hover` or `:nth-child(odd)`. | deppends | Returns the pseudoclass name (without colon).
 PseudoElement | Stores a pseudoelement selector, for example `::before`. | no | Returns the pseudoelement name (without double colon).
 Root | Object that content the whole css code | yes | no
