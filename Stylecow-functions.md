@@ -124,3 +124,51 @@ Add a new task to the tasks queue. A task is an object with the following proper
 
 * **forBrowsersLowerThan** An object with the max browser versions that need this tasks. If the `minSupport` config value is upper, the tasks won't be executed.
 * **filter** An object with the filter used to execute this tasks to the specific elements. See [.is()](https://github.com/stylecow/stylecow-core/wiki/The-API#is) for more information
+* **position** It can ben "before" or "after" (by default, "after"). This defines whether the tasks is executed before or after the children elements.
+* **fn** The function containing the task code. You can see [the API documentation](https://github.com/stylecow/stylecow-core/wiki/The-API) to know how manipulate css.
+
+For example, here's a task to replace `::after` and `::before` for explorer < 9
+
+```js
+stylecow.addTask({
+    forBrowsersLowerThan: {
+        explorer: 9.0
+    },
+    filter: {
+        type: 'PseudoElement',
+        name: ['after', 'before']
+    },
+    fn: function (pseudoElement) {
+        pseudoElement.replaceWith((new stylecow.PseudoClass).setName(pseudoElement.name));
+    }
+});
+```
+
+### stylecow.run()
+
+Execute the tasks added previously.
+
+```js
+//parse the css file
+var code = stylecow.parseFile('my-styles.css');
+
+//load some modules with tasks and configure browser support
+stylecow
+    .loadNpmModule('./my-modules/module1')
+    .loadNpmModule('./my-modules/module2')
+    .minSupport({
+        explorer: 10,
+        firefox: 30,
+        chrome: 35,
+        safari: 6,
+        opera: 22,
+        android: 4,
+        ios: 6
+    });
+
+//execute the tasks
+stylecow.run(code);
+
+//get the converted code
+console.log(code.toString());
+```
