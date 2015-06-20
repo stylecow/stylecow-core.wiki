@@ -1,11 +1,29 @@
-# The AST
+# Documentation
+
+## Stylecow functions
+
+### Basic functions
+
+* [stylecow.cwd()](wiki/Stylecow-functions#stylecowcwd)
+* [stylecow.parse()](wiki/Stylecow-functions#stylecowparse)
+* [stylecow.parseFile()](wiki/Stylecow-functions#stylecowparsefile)
+* [stylecow.testCases()](wiki/Stylecow-functions#stylecowtestcases)
+
+### Tasks related functions
+
+* [stylecow.minSupport()](wiki/Stylecow-functions#stylecowminsupport)
+* [stylecow.loadNpmModule()](wiki/Stylecow-functions#stylecowloadnpmmodule)
+* [stylecow.addTask()](wiki/Stylecow-functions#stylecowaddtask)
+* [stylecow.run()](wiki/Stylecow-functions#stylecowrun)
+
+## The AST
 
 * [Overview](wiki/The-AST#the-parser)
 * [List of available elements](wiki/The-AST#types-of-elements)
 
-# The API
+## The API
 
-## Traversing
+### Traversing
 
 * [.is()](wiki/The-API#is)
 * [.getChildren()](wiki/The-API#getchildren)
@@ -18,7 +36,7 @@
 * [.prev()](wiki/The-API#prev)
 * [.getParent()](wiki/The-API#getParent)
 
-## Manipulation
+### Manipulation
 
 * [.clone()](wiki/The-API#clone)
 * [.cloneBefore()](wiki/The-API#clonebefore)
@@ -33,7 +51,7 @@
 * [.detach()](wiki/The-API#detach)
 * [.empty()](wiki/The-API#empty)
 
-## Miscelaneous
+### Miscelaneous
 
 * [.toArray()](wiki/The-API#toarray)
 * [.toAst()](wiki/The-API#toast)
