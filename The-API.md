@@ -125,6 +125,20 @@ ruleBlock.hasChild({type: 'Declaration', name: 'border-radius'}); //true
 ruleBlock.hasChild({type: 'Declaration', name: 'color'}); //false
 ```
 
+### .getSiblings()
+
+Returns an array with the siblings of the an object. You can provide a filter to return only the siblings matching with some conditions.
+
+
+### .getSibling()
+
+It's like `getSiblings()` but returns the first element found.
+
+### .hasSibling()
+
+Check whether the element has, at least, one sibling matching with the filter.
+
+
 ### .getAll()
 
 It's like `.getChildren()` but search recursively in cascade and returns an array with all results found.
