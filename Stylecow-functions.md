@@ -122,7 +122,8 @@ stylecow.minSupport({
 
 Add a new task to the tasks queue. A task is an object with the following properties:
 
-* **forBrowsersLowerThan** An object with the max browser versions that need this tasks. If the `minSupport` config value is upper, the tasks won't be executed.
+* **forBrowsersLowerThan** An object with the max browser versions that need this tasks. If the `minSupport` config value is upper or equal, the tasks won't be executed.
+* **forBrowsersUpperOrEqualTo** An object with the min browser versions that need this tasks. If the `minSupport` config value is lower, the tasks won't be executed.
 * **filter** An object with the filter used to execute this tasks to the specific elements. See [.is()](https://github.com/stylecow/stylecow-core/wiki/The-API#is) for more information
 * **position** It can ben "before" or "after" (by default, "after"). This defines whether the tasks is executed before or after the children elements.
 * **fn** The function containing the task code. You can see [the API documentation](https://github.com/stylecow/stylecow-core/wiki/The-API) to know how manipulate css.
