@@ -214,7 +214,7 @@ It's like `.prev()` but returns the inmediate following sibling of the element.
 
 ### .getParent()
 
-Returns the parent element. This function accepts a filter to return the first parent matching. For example:
+(v2.0 changed) Returns the parent element. This function accepts a filter to return the parent only on match. For example:
 
 ```css
 body {
@@ -230,10 +230,77 @@ var red = code.get({
 });
 
 //Get the inmediate parent:
-console.log(red.getParent().type); // Value
+console.log(red.getParent()); // [Value]
 
-//Get the declaration parent:
-console.log(red.getParent('Declaration').type); // Declaration
+//Get the parent if it's a declaration:
+console.log(red.getParent('Declaration')); // undefined
+```
+
+### .hasParent()
+
+(v2.0) Returns whether the element has a parent or not. This function accepts also a filter. For example:
+
+```css
+body {
+    border: solid 1px red;
+}
+```
+
+```js
+//Search the "red" keyword:
+var red = code.get({
+    type: 'Keyword',
+    name: 'red'
+});
+
+//check the parent:
+console.log(red.hasParent()); // true
+
+//check whether the parent is a Declaration
+console.log(red.hasParent('Declaration')); // false
+```
+
+### .getAncestor()
+
+(v2.0) Returns the first ancestor element found. This function accepts a filter to search for a specific ancestor. The difference between `getParent` and `getAncestor` is parent only check the inmediate parent element. For example:
+
+```css
+body {
+    border: solid 1px red;
+}
+```
+
+```js
+//Search the "red" keyword:
+var red = code.get({
+    type: 'Keyword',
+    name: 'red'
+});
+
+//Get the rule ancestor:
+console.log(red.getAncestor('Rule')); // [Rule]
+```
+
+
+### .getAncestors()
+
+(v2.0) Returns the all ancestor elements found. This function accepts a filter to search for specific ancestors. For example:
+
+```css
+body {
+    color: color(red tint(var(--tint)));
+}
+```
+
+```js
+//Search the "--tint" extension name:
+var variable = code.get({
+    type: 'ExtensionName',
+    name: '--tint'
+});
+
+//Get all function ancestors:
+console.log(variable.getAncestors('Function')); // [Function:var] [Function:tint] [Function:color]
 ```
 
 ## Manipulation
@@ -298,15 +365,16 @@ It's like Array.prototype.push but with two differences:
 * Only one argument is allowed (`element.push(arg1, arg2, arg3)` is not valid)
 * Only stylecow elements are allowed (`element.push("string")` will fail)
 
+### .pushCode()
+
+(v2.0) It's like `push()` but uses css code. See [stylecow.parse](https://github.com/stylecow/stylecow-core/wiki/Stylecow-functions#stylecowparse) to read about the arguments.
+
 ```js
 //Creates a new declaration
 var declaration = stylecow.parse('font-family: Arial', 'Declaration');
 
-//Creates a new value
-var value = stylecow.parse('sans-serif', 'Value');
-
-//Push the value into the declaration
-declaration.push(value);
+//Push a new value
+declaration.pushCode('sans-serif', 'Value');
 
 console.log(declaration.toString()); // font-family: Arial, sans-serif;
 ```
@@ -315,6 +383,9 @@ console.log(declaration.toString()); // font-family: Arial, sans-serif;
 
 It's like Array.prototype.unshift but with the same differences than `.push()`.
 
+### .unshiftCode()
+
+(v2.0) It's like `pushCode` but to unshift code.
 
 ### .splice()
 
@@ -326,6 +397,29 @@ Adds new children as siblings after or before the object.
 
 ```css
 body {
+    background-position: top;
+}
+```
+```js
+var position = code.get({type: 'Keyword', name: 'top'});
+
+var positionx = (new stylecow.Keyword()).setName('left');
+position.before(positionx);
+
+console.log(code.toString());
+/*
+body {
+    background-position: left top;
+}
+*/
+```
+
+### .codeBefore()
+
+Adds new children as siblings before the object using css. See [stylecow.parse](https://github.com/stylecow/stylecow-core/wiki/Stylecow-functions#stylecowparse) to read about the arguments.
+
+```css
+body {
     border-radius: 1px;
 }
 ```
@@ -334,7 +428,7 @@ body {
 var declaration = code.get({type: 'Declaration', name: 'border-radius'});
 
 //Insert a new element before:
-declaration.before(stylecow.parse('color: blue', 'Declaration'));
+declaration.codeBefore('color: blue', 'Declaration');
 
 console.log(code.toString());
 /*
@@ -349,6 +443,11 @@ body {
 
 It's like `.before()` but insert the element after.
 
+
+### .codeAfter()
+
+It's like `.codeBefore()` but insert the element after.
+
 ### .replaceWith()
 
 Replaces the current object with a new one.
@@ -361,11 +460,11 @@ body {
 ```
 
 ```js
-//Get the color declaration:
-var declaration = code.get({type: 'Declaration', name: 'color'});
+var color = code.get({type: 'Keyword', name: 'blue'});
 
-//Replace the declaration by other:
-declaration.replaceWith(stylecow.parse('background: red', 'Declaration'));
+//Replace the color
+var newColor = (new stylecow.Keyword()).setName('red');
+declaration.replaceWith(newColor);
 
 console.log(code.toString());
 /*
@@ -375,6 +474,33 @@ body {
 }
 */
 ```
+
+### .replaceWithCode()
+
+(v2.0) Replaces the current object with a new one but using css code directly. See [stylecow.parse](https://github.com/stylecow/stylecow-core/wiki/Stylecow-functions#stylecowparse) to read about the arguments.
+
+```css
+body {
+    font-size: 1em;
+    color: blue;
+}
+```
+
+```js
+var color = code.get({type: 'Keyword', name: 'blue'});
+
+//Replace the color
+color.replaceWithCode('rgba(123, 45, 64, 32)', 'Function'));
+
+console.log(code.toString());
+/*
+body {
+    font-size: 1em;
+    background: rgba(123, 45, 64, 32);
+}
+*/
+```
+
 
 ### .remove()
 
