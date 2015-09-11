@@ -52,7 +52,7 @@ Example:
 var rgbaFunction = stylecow.parse('rgba( 12 , 34 , 198 , .53 )', 'Function');
 rgbaFunction.toString(); //rgba(12, 34, 198, 0.53)
 
-var urlFunction = stylecow.parse('url( imgs/ico.png )', 'Function', 'createUrl);
+var urlFunction = stylecow.parse('url( imgs/ico.png )', 'Function', 'createUrl');
 urlFunction.toString(); //url("img/ico.png")
 ```
 
