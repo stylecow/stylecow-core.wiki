@@ -214,7 +214,7 @@ It's like `.prev()` but returns the inmediate following sibling of the element.
 
 ### .getParent()
 
-(v2.0 changed) Returns the parent element. This function accepts a filter to return the parent only on match. For example:
+*(v2.0 changed)* Returns the parent element. This function accepts a filter to return the parent only on match. For example:
 
 ```css
 body {
@@ -238,7 +238,7 @@ console.log(red.getParent('Declaration')); // undefined
 
 ### .hasParent()
 
-(v2.0) Returns whether the element has a parent or not. This function accepts also a filter. For example:
+*(v2.0)* Returns whether the element has a parent or not. This function accepts also a filter. For example:
 
 ```css
 body {
@@ -262,7 +262,7 @@ console.log(red.hasParent('Declaration')); // false
 
 ### .getAncestor()
 
-(v2.0) Returns the first ancestor element found. This function accepts a filter to search for a specific ancestor. The difference between `getParent` and `getAncestor` is parent only check the inmediate parent element. For example:
+*(v2.0)* Returns the first ancestor element found. This function accepts a filter to search for a specific ancestor. The difference between `getParent` and `getAncestor` is parent only check the inmediate parent element. For example:
 
 ```css
 body {
@@ -284,7 +284,7 @@ console.log(red.getAncestor('Rule')); // [Rule]
 
 ### .getAncestors()
 
-(v2.0) Returns the all ancestor elements found. This function accepts a filter to search for specific ancestors. For example:
+*(v2.0)* Returns the all ancestor elements found. This function accepts a filter to search for specific ancestors. For example:
 
 ```css
 body {
@@ -367,7 +367,7 @@ It's like Array.prototype.push but with two differences:
 
 ### .pushCode()
 
-(v2.0) It's like `push()` but uses css code. See [stylecow.parse](https://github.com/stylecow/stylecow-core/wiki/Stylecow-functions#stylecowparse) to read about the arguments.
+*(v2.0)* It's like `push()` but uses css code. See [stylecow.parse](https://github.com/stylecow/stylecow-core/wiki/Stylecow-functions#stylecowparse) to read about the arguments.
 
 ```js
 //Creates a new declaration
@@ -385,7 +385,7 @@ It's like Array.prototype.unshift but with the same differences than `.push()`.
 
 ### .unshiftCode()
 
-(v2.0) It's like `pushCode` but to unshift code.
+*(v2.0)* It's like `pushCode` but to unshift code.
 
 ### .splice()
 
@@ -477,7 +477,7 @@ body {
 
 ### .replaceWithCode()
 
-(v2.0) Replaces the current object with a new one but using css code directly. See [stylecow.parse](https://github.com/stylecow/stylecow-core/wiki/Stylecow-functions#stylecowparse) to read about the arguments.
+*(v2.0)* Replaces the current object with a new one but using css code directly. See [stylecow.parse](https://github.com/stylecow/stylecow-core/wiki/Stylecow-functions#stylecowparse) to read about the arguments.
 
 ```css
 body {
