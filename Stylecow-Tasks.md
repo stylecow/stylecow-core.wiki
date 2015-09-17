@@ -134,7 +134,7 @@ tasks.addTask({
 
 Returns all logs stored. For example, with the previous example:
 
-```
+```js
 tasks.getLogs().forEach(function (log) {
     console.log(log.message);
     console.log('line:' + log.line);
