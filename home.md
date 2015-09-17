@@ -7,12 +7,9 @@
 * [stylecow.parse()](wiki/Stylecow-functions#stylecowparse)
 * [stylecow.parseFile()](wiki/Stylecow-functions#stylecowparsefile)
 
-### Tasks related functions
+### Other classes
 
-* [stylecow.minSupport()](wiki/Stylecow-functions#stylecowminsupport)
-* [stylecow.loadNpmModule()](wiki/Stylecow-functions#stylecowloadnpmmodule)
-* [stylecow.addTask()](wiki/Stylecow-functions#stylecowaddtask)
-* [stylecow.run()](wiki/Stylecow-functions#stylecowrun)
+* [stylecow.Tasks](wiki/Stylecow-Tasks)
 
 ## The AST
 
