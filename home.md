@@ -4,10 +4,8 @@
 
 ### Basic functions
 
-* [stylecow.cwd()](wiki/Stylecow-functions#stylecowcwd)
 * [stylecow.parse()](wiki/Stylecow-functions#stylecowparse)
 * [stylecow.parseFile()](wiki/Stylecow-functions#stylecowparsefile)
-* [stylecow.testCases()](wiki/Stylecow-functions#stylecowtestcases)
 
 ### Tasks related functions
 
