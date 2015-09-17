@@ -10,6 +10,7 @@
 ### Other classes
 
 * [stylecow.Tasks](wiki/Stylecow-Tasks)
+* [stylecow.Tests](wiki/Stylecow-Tests)
 
 ## The AST
 
