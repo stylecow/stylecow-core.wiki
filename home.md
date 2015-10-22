@@ -9,7 +9,7 @@
 
 ### Other classes
 
-* [stylecow.Tasks](wiki/Stylecow-Tasks)
+* [stylecow.Tasks](wiki/Stylecow-Tasks) ([how to create plugins](https://github.com/stylecow/stylecow-core/wiki/Create-a-stylecow-plugin))
 * [stylecow.Tests](wiki/Stylecow-Tests)
 
 ## The AST
