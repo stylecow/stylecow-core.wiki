@@ -1,7 +1,7 @@
 This class allows to create tasks cases and execute them. For example:
 
 ```js
-var tasks = new stylecow.Tasks();
+let tasks = new stylecow.Tasks();
 
 tasks
     .use(require('plugins/plugin1'))
@@ -9,7 +9,7 @@ tasks
     .use(require('plugins/plugin3'))
     .use(require('plugins/plugin4'));
 
-var css = stylecow.parseFile('styles.css');
+let css = stylecow.parseFile('styles.css');
 tasks.run(css);
 
 console.log(css.toString());
@@ -19,7 +19,7 @@ console.log(css.toString());
 
 ### tasks.minSupport()
 
-Configure the minimum browser support needed. This value makes that some tasks won't be executed if they are not needed. The version number must be an integer or a float, values like "9.5.1" are not allowed.
+Sets the minimum browser support needed. This value makes that some tasks won't be executed if they are not needed. The version number must be an integer or a float, values like "9.5.1" are not allowed.
 
 ```js
 tasks.minSupport({
@@ -36,7 +36,7 @@ tasks.minSupport({
 
 ### tasks.addTask()
 
-Add a new task to the tasks queue. A task is an object with the following properties:
+Adds a new task to the tasks queue. A task is an object with the following properties:
 
 * **forBrowsersLowerThan** An object with the max browser versions that need this tasks. If the `minSupport` config value is upper or equal, the tasks won't be executed.
 * **forBrowsersUpperOrEqualTo** An object with the min browser versions that need this tasks. If the `minSupport` config value is lower, the tasks won't be executed.
@@ -63,7 +63,7 @@ tasks.addTask({
 
 ### tasks.run()
 
-Execute the tasks added previously.
+Execute the tasks.
 
 ```js
 //parse the css file
@@ -74,31 +74,19 @@ var tasks = new stylecow.Tasks();
 
 tasks
     .use(require('./my-modules/module1'))
-    .use(require('./my-modules/module2'))
-    .minSupport({
-        explorer: 10,
-        firefox: 30,
-        chrome: 35,
-        safari: 6,
-        opera: 22,
-        android: 4,
-        ios: 6
-    });
+    .use(require('./my-modules/module2'));
 
 //execute the tasks
 tasks.run(code);
-
-//get the converted code
-console.log(code.toString());
 ```
 
 ### tasks.use()
 
-To use npm modules to add tasks. The module must export a function that receives two arguments: the tasks instance and the stylecow object. Example:
+To use tasks from npm modules. The module must export a function that receives two arguments: the tasks instance and the stylecow object. Example:
 
 ```js
 // plugins/my-plugin1.js
-modules.exports = function (tasks) {
+modules.exports = function (tasks, stylecow) {
     tasks.addTasks({
         //here the task
     });
@@ -107,12 +95,12 @@ modules.exports = function (tasks) {
 Now to use the module:
 ```js
 var tasks = new stylecow.Tasks();
-tasks.use(require('plugins/my-plugin1.js'));
+tasks.use(require('./plugins/my-plugin1'));
 ```
 
 ### tasks.log()
 
-Used to store messages by the tasks. This can be usefull to notify warnings, etc. This function accepts two arguments:
+Stores log messages. This can be usefull to notify warnings, etc. This function accepts two arguments:
 
 * **message** (string) the message to log
 * **node** (object) The node element related with the message. This is used to store also the line and column number, and the css file path.
@@ -132,7 +120,7 @@ tasks.addTask({
 
 ### tasks.getLogs()
 
-Returns all logs stored. For example, with the previous example:
+Returns all logs. For example, with the previous example:
 
 ```js
 tasks.getLogs().forEach(function (log) {
