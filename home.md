@@ -33,7 +33,11 @@
 * [.has()](wiki/The-API#has)
 * [.next()](wiki/The-API#next)
 * [.prev()](wiki/The-API#prev)
-* [.getParent()](wiki/The-API#getParent)
+* [.getParent()](wiki/The-API#getparent)
+* [.hasParent()](wiki/The-API#hasparent)
+* [.getAncestor()](wiki/The-API#getancestor)
+* [.getAncestors()](wiki/The-API#getancestors)
+* [.hasAncestor()](wiki/The-API#hasancestor)
 
 ### Manipulation
 
