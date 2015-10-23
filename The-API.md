@@ -303,6 +303,10 @@ var variable = code.get({
 console.log(variable.getAncestors('Function')); // [Function:var] [Function:tint] [Function:color]
 ```
 
+### .hasAncestor()
+
+*(v2.0)* Returns whether the element has any ancestor.
+
 ## Manipulation
 
 ### .clone()
