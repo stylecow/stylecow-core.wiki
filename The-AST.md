@@ -126,6 +126,7 @@ Operator | Stores a math operator, for example `+`, `/`, etc. | no | Returns its
 PlaceholderSelector | Stores a placeholder selector, for example `%my-style` | no | Returns its name
 PseudoClass | Stores a pseudoclass selector, for example `:hover` or `:nth-child(odd)`. | deppends | Returns the pseudoclass name (without colon).
 PseudoElement | Stores a pseudoelement selector, for example `::before`. | no | Returns the pseudoelement name (without double colon).
+Ratio | Stores an aspect ratio, for example `16/9`.  | yes | no
 Root | Object that content the whole css code | yes | no
 Rule | Represents a css rule. | yes | no
 Selector | Represents a css selector. | yes | no
