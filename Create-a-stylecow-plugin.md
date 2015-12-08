@@ -105,9 +105,8 @@ module.exports = function (tasks) {
             name: 'brand-color'
         },
         fn: function (keyword) {
-            var rgb = stylecow.parse('rgb(100, 150, 200)', 'Function');
-
-            keyword.replaceWith(rgb);
+            //replace the keyword for the rgb function
+            keyword.replaceWithCode('rgb(100, 150, 200)', 'Function');
         }
     });
 };
