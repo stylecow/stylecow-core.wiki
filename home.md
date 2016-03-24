@@ -6,6 +6,7 @@
 
 * [stylecow.parse()](wiki/Stylecow-functions#stylecowparse)
 * [stylecow.parseFile()](wiki/Stylecow-functions#stylecowparsefile)
+* [stylecow.cssError()](wiki/Stylecow-functions#stylecowcsserror)
 
 ### Other classes
 
