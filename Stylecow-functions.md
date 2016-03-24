@@ -25,3 +25,17 @@ Reads a file, parses the css code and returns the AST. It's the simplest way to 
 ```js
 var css = stylecow.parseFile('my-styles.css');
 ```
+
+### stylecow.cssError()
+
+Generate the css to print an error on the browser.
+
+```js
+try {
+    var css = stylecow.parseFile('my-styles.css');
+} catch (error) {
+    css = stylecow.cssError(error);
+}
+
+console.log(css.toString());
+```
